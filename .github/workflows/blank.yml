@@ -17,6 +17,31 @@ jobs:
        with:
          name: build_artifacts
          path: dist
+  test-jobs:
+    runs-on: ubuntu-22.04
+    needs: build-stage
+    steps:
+      - uses:  actions/checkout@v4.4.0
+      - uses:  actions/setup-node@v6.5.0
+        with:
+           node-version: 18
+      -  run: npm ci
+      - run: npm test
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-coverage
+          path: coverage
+  lint: 
+   runs-on: ubuntu-22.04
+   needs: test-jobs
+   steps:
+     - uses:  actions/checkout@v4.4.0
+     - uses:  actions/setup-node@v6.5.0 
+       with:
+        node-version: 18
+     -  run: npm ci
+     - run: npm run lint
+          
          
   
      
