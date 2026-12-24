@@ -1,0 +1,22 @@
+name: CI piplines Demo
+on:
+ push:
+   branches: ["main"]
+jobs:
+  build-stage:
+   runs-on: ubuntu-22.04
+   steps:
+     -  uses: actions/checkout@v4.4.0
+     - uses: actions/setup-node@v6.5.0
+       with:
+         node-version: 18
+         cache: 'npm'
+     - run: npm ci
+     - run: npm run build
+     - uses: actions/upload-artifact@v7.0.2
+       with:
+         name: build_artifacts
+         path: dist
+         
+  
+     
